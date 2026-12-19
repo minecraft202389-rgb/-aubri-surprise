@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A little surprise for Aubri</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 22px; font-family: Arial, Helvetica, sans-serif;
+    color: #fff; background: radial-gradient(circle at 50% 25%, #3b102b 0, #170b16 48%, #080808 100%);
+  }
+  .panel {
+    width: min(100%, 440px); padding: 30px 23px; text-align: center;
+    border: 1px solid #a83a75; border-radius: 24px;
+    background: rgba(18, 10, 17, .92); box-shadow: 0 18px 60px #0009;
+  }
+  .heart { color: #ff5ca8; font-size: 36px; margin-bottom: 8px; }
+  h1 { font-size: 27px; margin: 5px 0 12px; }
+  p { color: #f2dce8; line-height: 1.55; }
+  button {
+    border: 0; border-radius: 999px; padding: 14px 22px; margin: 8px 5px;
+    font-size: 16px; font-weight: 700; cursor: pointer;
+    background: #ff5ca8; color: #210b17;
+  }
+  button.secondary { background: #30202c; color: white; border: 1px solid #a83a75; }
+  button:active { transform: scale(.97); }
+  .track { height: 12px; border-radius: 99px; background: #382331; overflow: hidden; margin: 20px 0 8px; }
+  .fill { height: 100%; width: 0%; background: linear-gradient(90deg, #e83e91, #ff9bc8); transition: width .12s; }
+  .count { font-size: 14px; color: #f6b8d4; }
+  .hidden { display: none; }
+  .letter { text-align: left; white-space: pre-wrap; background: #21121d; border: 1px solid #713251; border-radius: 16px; padding: 17px; }
+  .tiny { font-size: 12px; color: #bda9b5; margin-top: 18px; }
+</style>
+</head>
+<body>
+<main class="panel">
+  <section id="tapScreen">
+    <div class="heart">♥</div>
+    <h1>A little surprise for you, Aubri</h1>
+    <p>Tap the heart 1,000 times to unlock something special.</p>
+    <button id="tapButton" type="button">Tap me ♥</button>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <div class="count" id="count">0 / 1000</div>
+    <p class="tiny">I promise there's a reason for all these taps</p>
+  </section>
+
+  <section id="questionScreen" class="hidden">
+    <div class="heart">♥</div>
+    <h1>Do u promise to be mine forever?</h1>
+    <p>Choose carefully 👀</p>
+    <button id="yesButton" type="button">YES ❤️</button>
+    <button id="noButton" class="secondary" type="button">NO</button>
+    <p id="wrong" class="hidden">WRONG ANSWER TRT AGAIN 😭</p>
+  </section>
+
+  <section id="yayScreen" class="hidden">
+    <div class="heart">♥</div>
+    <h1>Aww i love u ❤️</h1>
+    <p>I made a little something just for you.</p>
+    <button id="letterButton" type="button">Open your letter</button>
+  </section>
+
+  <section id="letterScreen" class="hidden">
+    <div class="heart">♥</div>
+    <h1>For you, Aubri</h1>
+    <div class="letter" id="letterText">Your long love paragraph will go here.
+
+    We'll add your personal message when you're ready.</div>
+  </section>
+</main>
+<script>
+  let taps = 0;
+  const target = 1000;
+  const tapScreen = document.getElementById('tapScreen');
+  const questionScreen = document.getElementById('questionScreen');
+  const yayScreen = document.getElementById('yayScreen');
+  const letterScreen = document.getElementById('letterScreen');
+  const count = document.getElementById('count');
+  const fill = document.getElementById('fill');
+
+  document.getElementById('tapButton').addEventListener('click', () => {
+    if (taps >= target) return;
+    taps++;
+    count.textContent = `${taps} / ${target}`;
+    fill.style.width = `${(taps / target) * 100}%`;
+    if (taps === target) {
+      tapScreen.classList.add('hidden');
+      questionScreen.classList.remove('hidden');
+    }
+  });
+
+  document.getElementById('yesButton').addEventListener('click', () => {
+    questionScreen.classList.add('hidden');
+    yayScreen.classList.remove('hidden');
+  });
+
+  document.getElementById('noButton').addEventListener('click', () => {
+    document.getElementById('wrong').classList.remove('hidden');
+  });
+
+  document.getElementById('letterButton').addEventListener('click', () => {
+    yayScreen.classList.add('hidden');
+    letterScreen.classList.remove('hidden');
+  });
+</script>
+</body>
+</html>
